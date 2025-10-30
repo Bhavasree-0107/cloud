@@ -1,0 +1,244 @@
+/* General Styles from ex41.html & ex3.html */
+* {
+    background-color: #f7f3f6;
+    color: #0c2617;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+a {
+    text-decoration: none !important;
+}
+
+/* Styles for About Us and Calculator pages */
+.about, .calculator-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px; /* Adjusted for fixed header */
+}
+
+.about-img img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.about-cnt {
+    width: 90%;
+    text-align: center;
+    padding: 20px;
+}
+
+.about-cnt h1 {
+    font-size: 30px;
+}
+
+.about button {
+    background-color: #87c264;
+    width: 130px;
+    height: 40px;
+    color: #f7f3f6;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    transition: background-color 0.5s ease-in-out;
+    box-shadow: 2px 2px 2px #0c2617;
+    margin-bottom: 10px;
+}
+
+.about button:hover {
+    background-color: #0c2617;
+    color: #87c264;
+    box-shadow: 2px 2px 2px #87c264;
+}
+
+.box1, .box2 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.box1-img img, .box2-img img {
+    width: 500px;
+    height: 300px;
+    border-radius: 20px;
+}
+
+.box1-img:hover, .box2-img:hover {
+    opacity: 0.8;
+}
+
+.box-ct1, .box-ct2 {
+    padding: 0 40px;
+}
+
+/* Styles for Login & Sign Up from ex4.html & ex5.html */
+.bg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 20px;
+    margin-top: 70px;
+    background: url('bgimage3.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+.sign, .signUp {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+.sign h1, .signUp h1 {
+    background-color: inherit;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.sign table, .signUp table {
+    background-color: inherit;
+    width: 100%;
+}
+
+.sign td, .signUp td, .sign label, .signUp label, .sign input, .signUp input {
+    background-color: inherit;
+    border: none;
+}
+
+.sign td, .signUp td {
+    padding: 10px 5px;
+}
+
+.sign label, .signUp label {
+    font-weight: bold;
+}
+
+.sign input, .signUp input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.signbutton {
+    text-align: center;
+    background-color: inherit;
+    margin-top: 20px;
+}
+
+.signbutton button {
+    background-color: #87c264;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.signbutton button:hover {
+    background-color: #0c2617;
+}
+
+/* Styles for Calculator page */
+.container-calculator {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+.container-calculator p, .container-calculator b, .container-calculator input, .container-calculator select, .container-calculator .results {
+    background-color: white;
+}
+.container-calculator input, .container-calculator select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.container-calculator button {
+    width: 100%;
+    padding: 10px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+.container-calculator button:hover {
+    background-color: #218838;
+}
+.results {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.cost {
+    font-size: 20px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Uniform Footer Style */
+.contact {
+    width: 100%;
+    background-color: #0c2617;
+    color: #f7f3f6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+}
+.contact h2, .contact p {
+    background-color: #0c2617;
+    color: #87c264;
+}
+.icons {
+    display: flex;
+    gap: 20px;
+    background-color: #0c2617;
+    margin-bottom: 10px;
+}
+.icons i {
+    background-color: #87c264;
+    color: #0c2617;
+    padding: 10px;
+    border-radius: 50%;
+    height: 40px;
+    width: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+.icons i:hover {
+    background-color: #f7f3f6;
+    color: #0c2617;
+}
+
+/* Header fix for all pages */
+body {
+    padding-top: 85px; /* Prevent content from hiding behind the fixed header */
+}
+.header-main{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1030;
+}

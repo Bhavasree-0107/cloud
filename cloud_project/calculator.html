@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Calculator</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+    background-color: #f7f3f6;
+    color: #0c2617;
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.head {
+    height: 90px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    background-color: #0c2617;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    top:0;
+    z-index: 1000;
+    
+}
+
+.nav {
+    display: flex;
+    justify-content: end;
+    background-color: inherit;
+}
+.nav a{
+    background-color: #0c2617;
+    text-decoration: none;
+}
+.nav button{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: #0c2617;
+    color: #87c264;
+    margin-top: 30px;
+    width:130px;
+    height: 20px;
+    border: none;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+    margin-right: 10px;
+    font-size: medium;
+}
+.nav button:hover{
+    background-color: #87c264;
+    color: #0c2617;
+}
+.contact{
+    width: 100%;
+    left:0;
+    right:0;
+    background-color: #0c2617;
+    color: #f7f3f6;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center; 
+    
+}
+.contact h2 , .contact p{
+    background-color: #0c2617;
+    color: #87c264;
+}
+.icons {
+    display: flex;
+    gap: 20px; 
+    background-color: #0c2617;
+    margin-bottom: 10px;
+}
+.icons i {
+    background-color: #87c264;
+    color: #0c2617; 
+    padding: 10px; 
+    border-radius: 50%; 
+    height: 40px;
+    width: 40px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease; 
+}
+.icons i:hover {
+    background-color: #0c2617; 
+    color: #87c264; 
+}
+.container p, .container b{
+    background-color: white;
+}
+.container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: white;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .results {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .cost {
+            font-size: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body ng-app="trainTicketApp">
+    <div class="head" >
+        <img src="logo_.png" >
+        <div class="nav">
+                    <a href="index.html"><button>Home</button></a>
+                <a href="about.html"><button>About US </button></a>
+                <a href="login.html"><button> Login</button></a>
+                <a href="signup.html"><button> Register</button></a>
+                <a href="#contact"><button> Contact Us</button></a>
+                </div></div><br><br><br><br>
+        <div class="container" ng-controller="TicketController">
+            <h2 align="center">Calculate Ticket Cost</h2>
+            <p><b>Number of Passengers:</b></p>
+            <input type="number" ng-model="numPassengers" placeholder="Enter number of passengers" required>
+            
+            <p><b>Distance (in km):</b></p>
+            <input type="number" ng-model="distance" placeholder="Enter travel distance (in km)" required>
+            
+            <p><b>Ticket Type:</b></p>
+            <select ng-model="ticketType">
+                <option value="firstClass">First Class</option>
+                <option value="secondClass">Second Class</option>
+                <option value="sleeper">Sleeper</option>
+                <option value="general">General</option>
+            </select>
+            
+            <button ng-click="calculateCost()">Calculate Cost</button>
+            
+            <div class="results" ng-show="totalCost">
+                <p><b>Number of Passengers:</b> {{ numPassengers }}</p>
+                <p><b>Distance:</b> {{ distance }} km</p>
+                <p><b>Ticket Type:</b> {{ ticketType | uppercase }}</p>
+                <p><b>Total Ticket Cost:</b> <span class="cost">₹ {{ totalCost }}</span></p>
+            </div>
+        </div>
+        
+        <script>
+            var app = angular.module('trainTicketApp', []);
+            app.controller('TicketController', function($scope) {
+                $scope.calculateCost = function() {
+                    var numPassengers = parseFloat($scope.numPassengers) || 0;
+                    var distance = parseFloat($scope.distance) || 0;
+                    var ticketType = $scope.ticketType;
+        
+                    // Define the cost per km based on ticket type
+                    var costPerKm = 0;
+        
+                    switch (ticketType) {
+                        case 'firstClass':
+                            costPerKm = 5;  // First Class cost per km
+                            break;
+                        case 'secondClass':
+                            costPerKm = 3;  // Second Class cost per km
+                            break;
+                        case 'sleeper':
+                            costPerKm = 2;  // Sleeper cost per km
+                            break;
+                        case 'general':
+                            costPerKm = 1;  // General cost per km
+                            break;
+                        default:
+                            costPerKm = 1;
+                    }
+        
+                    // Calculate the total cost
+                    $scope.totalCost = (numPassengers * distance * costPerKm).toFixed(2);
+                };
+            });
+        </script>
+        
+        <div id="contact" class="contact">
+            <h2>Let us keep in touch!</h2>
+            <p>
+                Find us on any of these platforms
+            </p>
+            <div class="icons">
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-linkedin-in"></i>
+            <i class="fa-brands fa-x-twitter"></i>
+            <i class="fa-brands fa-facebook-f"></i>
+        </div></div>  
+</body>
+</html>
